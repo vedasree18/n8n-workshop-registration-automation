@@ -1,0 +1,132 @@
+{
+    "name": "My workflow",
+    "nodes": [
+      {
+        "parameters": {
+          "pollTimes": {
+            "item": [
+              {
+                "mode": "everyMinute"
+              }
+            ]
+          },
+          "documentId": {
+            "__rl": true,
+            "value": "1vNWv54g2f5xKmH-x_-dwMX_IQdiZNUzyYqtu1G9acig",
+            "mode": "list",
+            "cachedResultName": "Workshop Registration (Responses)",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vNWv54g2f5xKmH-x_-dwMX_IQdiZNUzyYqtu1G9acig/edit?usp=drivesdk"
+          },
+          "sheetName": {
+            "__rl": true,
+            "value": 321803247,
+            "mode": "list",
+            "cachedResultName": "Form responses 1",
+            "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1vNWv54g2f5xKmH-x_-dwMX_IQdiZNUzyYqtu1G9acig/edit#gid=321803247"
+          },
+          "event": "rowAdded",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.googleSheetsTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ],
+        "id": "aa6e1d79-b1d7-4820-90aa-591149f69d09",
+        "name": "Google Sheets Trigger",
+        "credentials": {
+          "googleSheetsTriggerOAuth2Api": {
+            "id": "Tz6Qm7HPuyZx7FIw",
+            "name": "Google Sheets Trigger account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "sendTo": "={{$json[\"Email address\"]}}",
+          "subject": "Registration Successful",
+          "message": "=<h1 style=\"color:#4CAF50;\">\n🎉 Registration Successful\n</h1>\n\n<p>Hello <b>{{ $json[\"Full Name\"] }}</b>,</p>\n\n<p>Your registration has been confirmed.</p>\n\n<table border=\"1\" cellpadding=\"8\">\n\n<tr>\n<td><b>Registration ID</b></td>\n<td>{{ $json.registrationId }}</td>\n</tr>\n\n<tr>\n<td><b>College</b></td>\n<td>{{ $json[\"College Name\"] }}</td>\n</tr>\n\n<tr>\n<td><b>Course</b></td>\n<td>{{ $json[\"Course Interested In\"] }}</td>\n</tr>\n\n</table>\n\n<br>\n\n<p>Thank you for registering!</p>",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.gmail",
+        "typeVersion": 2.2,
+        "position": [
+          208,
+          0
+        ],
+        "id": "43176a58-ae89-4fd0-88fe-d1ed99635b40",
+        "name": "Send a message",
+        "webhookId": "325b2bbf-70e1-4e95-b963-33727e9132cd",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "kYBPY5XyTzuIeKHM",
+            "name": "Gmail account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "8c17bdd5-bb44-4954-ac2a-42baf70f107f",
+                "name": "registrationId",
+                "value": "={{ \"REG-\" + $now.format(\"yyyyMMddHHmmss\") }}",
+                "type": "string"
+              }
+            ]
+          },
+          "includeOtherFields": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          240,
+          144
+        ],
+        "id": "b99124b2-e085-4aee-976e-36dfcb2a450f",
+        "name": "Edit Fields"
+      }
+    ],
+    "pinData": {},
+    "connections": {
+      "Google Sheets Trigger": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Edit Fields": {
+        "main": [
+          [
+            {
+              "node": "Send a message",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "active": true,
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate",
+      "availableInMCP": false
+    },
+    "versionId": "b79a63b9-b838-4d6b-ad16-91801b36fb0e",
+    "meta": {
+      "templateCredsSetupCompleted": true,
+      "instanceId": "825f49bde24c565ce009b7981d9429e9a69bc9db537f01c12621c9599c7e8aaa"
+    },
+    "nodeGroups": [],
+    "id": "LGeGTvBZKM29u8YT",
+    "tags": []
+  }
